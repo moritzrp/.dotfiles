@@ -92,3 +92,6 @@ fi
 if [ -f /usr/sbin/fzf ]; then
   eval "$(fzf --bash)"
 fi
+
+# opencode
+export PATH=/home/mr/.opencode/bin:$PATH
