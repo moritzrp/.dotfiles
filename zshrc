@@ -139,3 +139,7 @@ venv() {
     fi
   done
 }
+
+. "$HOME/.atuin/bin/env"
+
+eval "$(atuin init zsh)"

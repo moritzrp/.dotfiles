@@ -40,6 +40,7 @@ HISTCONTROL=ignoreboth
 # aliases
 alias vim="nvim"
 alias lg="lazygit"
+alias la="ls -la"
 
 # helpers
 venv() {
@@ -95,3 +96,7 @@ fi
 
 # opencode
 export PATH=/home/mr/.opencode/bin:$PATH
+
+. "$HOME/.atuin/bin/env"
+
+eval "$(atuin init bash)"
