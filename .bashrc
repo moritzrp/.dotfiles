@@ -17,6 +17,10 @@ if [ -f /usr/share/git-core/contrib/completion/git-prompt.sh ]; then
   source /usr/share/git-core/contrib/completion/git-prompt.sh
 fi
 
+if [ -f /etc/bash_completion.d/git-prompt ]; then
+  source /etc/bash_completion.d/git-prompt
+fi
+
 # color
 COLOR_RESET='\[\033[00m\]'
 # 00 for normal; 01 for bold
