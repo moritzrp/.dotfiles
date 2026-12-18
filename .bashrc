@@ -45,6 +45,7 @@ HISTCONTROL=ignoreboth
 alias vim="nvim"
 alias lg="lazygit"
 alias la="ls -la"
+alias nix-shell="TMPDIR=/tmp LANG=C.UTF-8 LC_ALL=C.UTF-8 nix-shell"
 
 # helpers
 venv() {
@@ -104,3 +105,4 @@ export PATH=/home/mr/.opencode/bin:$PATH
 . "$HOME/.atuin/bin/env"
 
 eval "$(atuin init bash)"
+eval "$(direnv hook bash)"
