@@ -231,6 +231,14 @@ install_lazygit() {
   curl -fsSL https://raw.githubusercontent.com/jesseduffield/lazygit/HEAD/install.sh | sh
 }
 
+install_nix() {
+  if ! confirm "Run nix setup?"; then
+    info "Skipping nix setup"
+    return
+  fi
+  curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install | sh -s -- --daemon
+}
+
 main() {
   info "Installing base requirements"
   detect_package_manager
@@ -241,6 +249,7 @@ main() {
   install_nvim
   install_atuin
   install_lazygit
+  install_nix
 }
 
 main "$@"
