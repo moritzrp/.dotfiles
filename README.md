@@ -4,17 +4,11 @@ My personal tools and dotfiles.
 
 ## Installation
 
-### Windows
+### Linux
 
-Make sure Python is installed.
-
-```powershell
-# Powershell needs to be started as admin.
-# Otherwise you cannot create symbolic links.
-.\install.ps1
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/moritzrp/.dotfiles/main/install.sh)
 ```
-
-See Wiki for installation steps of other tools. It's not fully automated yet.
 
 ## Setup
 
