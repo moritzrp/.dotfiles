@@ -1,0 +1,23 @@
+{
+  "nix shell": {
+    "prefix": [
+      "shell",
+      "nixshell"
+    ],
+    "description": "Basic nix shell (shell.nix)",
+    "body": [
+      "{ pkgs ? import <nixpkgs> { } }:",
+      "",
+      "pkgs.mkShell {",
+      "  # Search packages: https://search.nixos.org/packages",
+      "  packages = with pkgs; [",
+      "    $0",
+      "  ];",
+      "",
+      "  shellHook = ''",
+      "    $1",
+      "  '';",
+      "}"
+    ]
+  }
+}
