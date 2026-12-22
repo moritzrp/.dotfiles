@@ -243,6 +243,31 @@ install_nix() {
   curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install | sh -s -- --daemon
 }
 
+setup_git_identity() {
+  info "Checking git identity"
+
+  local name email
+  name="$(git config --global --get user.name || true)"
+  email="$(git config --global --get user.email || true)"
+
+  if [ -z "$name" ]; then
+    while [ -z "$name" ]; do
+      name="$(ask "Git user name: ")"
+    done
+    git config --global user.name "$name"
+  fi
+
+  if [ -z "$email" ]; then
+    info "Your GitHub email (or noreply address) is listed at https://github.com/settings/emails"
+    while [ -z "$email" ]; do
+      email="$(ask "Git email: ")"
+    done
+    git config --global user.email "$email"
+  fi
+
+  info "Git identity: $name <$email>"
+}
+
 create_directories() {
   info "Creating directories"
   local dir
@@ -256,6 +281,7 @@ main() {
   detect_package_manager
   create_directories
   install_packages gawk tar gzip git fd-find direnv tmux
+  setup_git_identity
   setup_ssh
   clone_dotfiles
   link_dotfiles
