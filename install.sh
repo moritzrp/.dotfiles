@@ -191,12 +191,37 @@ install_nvim() {
   rm -rf "$tmp"
 }
 
+link_file() {
+  local src="$1" dest="$2"
+
+  if [ -L "$dest" ] && [ "$(readlink -f "$dest")" = "$(readlink -f "$src")" ]; then
+    info "$dest already links to $src"
+    return
+  fi
+
+  mkdir -p "$(dirname "$dest")"
+  if [ -e "$dest" ] || [ -L "$dest" ]; then
+    local backup="$dest.bak-$(date +%Y%m%d%H%M%S)"
+    warn "$dest exists, backing it up to $backup"
+    mv "$dest" "$backup"
+  fi
+
+  ln -s "$src" "$dest"
+  info "Linked $dest -> $src"
+}
+
+link_dotfiles() {
+  info "Linking dotfiles"
+  link_file "$DOTFILES_DIR/.bashrc" "$HOME/.bashrc"
+}
+
 main() {
   info "Installing base requirements"
   detect_package_manager
   install_packages gawk tar gzip git fd-find
   setup_ssh
   clone_dotfiles
+  link_dotfiles
   install_nvim
 }
 
