@@ -218,7 +218,7 @@ link_dotfiles() {
 main() {
   info "Installing base requirements"
   detect_package_manager
-  install_packages gawk tar gzip git fd-find
+  install_packages gawk tar gzip git fd-find atuin direnv
   setup_ssh
   clone_dotfiles
   link_dotfiles
