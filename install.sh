@@ -6,6 +6,7 @@ SSH_DIR="$HOME/.ssh"
 KEY_PATH="$SSH_DIR/id_ed25519"
 DOTFILES_DIR="$HOME/.dotfiles"
 DOTFILES_REPO="git@github.com:moritzrp/.dotfiles.git"
+NVIM_URL="https://github.com/neovim/neovim"
 PKG_MANAGER=""
 APT_UPDATED=0
 
@@ -160,10 +161,48 @@ clone_dotfiles() {
     die "Clone failed. Check that your SSH key is added to GitHub."
 }
 
+install_nvim() {
+  info "Checking Neovim"
+
+  local arch
+  case "$(uname -m)" in
+  x86_64) arch="x86_64" ;;
+  aarch64 | arm64) arch="arm64" ;;
+  *) die "Unsupported architecture for Neovim: $(uname -m)" ;;
+  esac
+
+  local latest installed=""
+  latest="$(curl -fsSLI -o /dev/null -w '%{url_effective}' "$NVIM_URL/releases/latest")"
+  latest="${latest##*/}"
+  [[ "$latest" == v* ]] || die "Could not determine the latest Neovim version"
+
+  if command -v nvim >/dev/null; then
+    installed="$(nvim --version 2>/dev/null | awk 'NR == 1 { print $2 }')"
+  fi
+
+  if [ "$installed" = "$latest" ]; then
+    info "Neovim $installed is up to date"
+    return
+  fi
+
+  info "Installing Neovim $latest${installed:+ (currently $installed)}"
+  command -v tar >/dev/null || install_packages tar
+  command -v gzip >/dev/null || install_packages gzip
+
+  local name="nvim-linux-$arch" tmp
+  tmp="$(mktemp -d)"
+  curl -fL --progress-bar -o "$tmp/$name.tar.gz" "$NVIM_URL/releases/download/$latest/$name.tar.gz"
+  as_root rm -rf "/opt/$name"
+  as_root tar -C /opt -xzf "$tmp/$name.tar.gz"
+  as_root ln -sf "/opt/$name/bin/nvim" /usr/local/bin/nvim
+  rm -rf "$tmp"
+}
+
 main() {
   detect_package_manager
   setup_ssh
   clone_dotfiles
+  install_nvim
 }
 
 main "$@"
