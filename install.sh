@@ -43,7 +43,7 @@ setup_ssh() {
   chmod 700 "$SSH_DIR"
 
   local default_comment comment
-  default_comment="$(whoami)@$(hostname)"
+  default_comment="${USER:-$(id -un)}@${HOSTNAME:-$(cat /etc/hostname 2>/dev/null || uname -n)}"
   comment="$(ask "Key comment [$default_comment]: ")"
   comment="${comment:-$default_comment}"
 
