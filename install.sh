@@ -215,14 +215,19 @@ link_dotfiles() {
   link_file "$DOTFILES_DIR/.bashrc" "$HOME/.bashrc"
 }
 
+install_atuin() {
+  curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh
+}
+
 main() {
   info "Installing base requirements"
   detect_package_manager
-  install_packages gawk tar gzip git fd-find atuin direnv
+  install_packages gawk tar gzip git fd-find direnv
   setup_ssh
   clone_dotfiles
   link_dotfiles
   install_nvim
+  install_atuin
 }
 
 main "$@"
