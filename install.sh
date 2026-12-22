@@ -216,10 +216,18 @@ link_dotfiles() {
 }
 
 install_atuin() {
+  if ! confirm "Run atuin setup?"; then
+    info "Skipping atuin setup"
+    return
+  fi
   curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh
 }
 
 install_lazygit() {
+  if ! confirm "Run lazygit setup?"; then
+    info "Skipping lazygit setup"
+    return
+  fi
   curl -fsSL https://raw.githubusercontent.com/jesseduffield/lazygit/HEAD/install.sh | sh
 }
 
