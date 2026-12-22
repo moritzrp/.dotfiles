@@ -219,6 +219,10 @@ install_atuin() {
   curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh
 }
 
+install_lazygit() {
+  curl -fsSL https://raw.githubusercontent.com/jesseduffield/lazygit/HEAD/install.sh | sh
+}
+
 main() {
   info "Installing base requirements"
   detect_package_manager
@@ -228,6 +232,7 @@ main() {
   link_dotfiles
   install_nvim
   install_atuin
+  install_lazygit
 }
 
 main "$@"
