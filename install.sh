@@ -53,13 +53,6 @@ install_packages() {
   esac
 }
 
-ensure_git() {
-  command -v git >/dev/null && return
-  info "git not found, installing it"
-  install_packages git
-  command -v git >/dev/null || die "git installation failed"
-}
-
 ensure_ssh() {
   command -v ssh >/dev/null && command -v ssh-keygen >/dev/null && return
   info "SSH client not found, installing it"
@@ -140,7 +133,6 @@ test_github() {
 
 clone_dotfiles() {
   info "Setting up $DOTFILES_DIR"
-  ensure_git
 
   export GIT_SSH_COMMAND="ssh -o StrictHostKeyChecking=accept-new"
 
@@ -186,8 +178,6 @@ install_nvim() {
   fi
 
   info "Installing Neovim $latest${installed:+ (currently $installed)}"
-  command -v tar >/dev/null || install_packages tar
-  command -v gzip >/dev/null || install_packages gzip
 
   local name="nvim-linux-$arch" tmp
   tmp="$(mktemp -d)"
@@ -199,6 +189,8 @@ install_nvim() {
 }
 
 main() {
+  info "Installing base requirements"
+  install_packages awk tar gzip git fd-find
   detect_package_manager
   setup_ssh
   clone_dotfiles
