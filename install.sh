@@ -50,6 +50,9 @@ install_packages() {
     fi
     as_root apt-get install -y "$@"
     ;;
+  *)
+    die "install_packages called before detect_package_manager"
+    ;;
   esac
 }
 
@@ -190,8 +193,8 @@ install_nvim() {
 
 main() {
   info "Installing base requirements"
-  install_packages awk tar gzip git fd-find
   detect_package_manager
+  install_packages gawk tar gzip git fd-find
   setup_ssh
   clone_dotfiles
   install_nvim
