@@ -7,6 +7,10 @@ KEY_PATH="$SSH_DIR/id_ed25519"
 DOTFILES_DIR="$HOME/.dotfiles"
 DOTFILES_REPO="git@github.com:moritzrp/.dotfiles.git"
 NVIM_URL="https://github.com/neovim/neovim"
+DIRECTORIES=(
+  "$HOME/projects/github"
+  "$HOME/projects/omterra"
+)
 PKG_MANAGER=""
 APT_UPDATED=0
 
@@ -239,9 +243,18 @@ install_nix() {
   curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install | sh -s -- --daemon
 }
 
+create_directories() {
+  info "Creating directories"
+  local dir
+  for dir in "${DIRECTORIES[@]}"; do
+    mkdir -p "$dir"
+  done
+}
+
 main() {
   info "Installing base requirements"
   detect_package_manager
+  create_directories
   install_packages gawk tar gzip git fd-find direnv tmux
   setup_ssh
   clone_dotfiles
