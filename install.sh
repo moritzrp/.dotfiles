@@ -226,7 +226,7 @@ install_lazygit() {
 main() {
   info "Installing base requirements"
   detect_package_manager
-  install_packages gawk tar gzip git fd-find direnv
+  install_packages gawk tar gzip git fd-find direnv tmux
   setup_ssh
   clone_dotfiles
   link_dotfiles
