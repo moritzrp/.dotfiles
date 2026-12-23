@@ -214,9 +214,17 @@ link_file() {
   info "Linked $dest -> $src"
 }
 
+link_config() {
+  local name
+  for name in "$@"; do
+    link_file "$DOTFILES_DIR/config/$name" "$HOME/.config/$name"
+  done
+}
+
 link_dotfiles() {
   info "Linking dotfiles"
   link_file "$DOTFILES_DIR/.bashrc" "$HOME/.bashrc"
+  link_config tmux
 }
 
 install_atuin() {
